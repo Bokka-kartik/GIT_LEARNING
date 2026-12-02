@@ -1,0 +1,6 @@
+---
+name: ui-canvas
+description: Preview a UI component mockup in a local browser canvas where the human directly edits it (move, resize, edit text, delete, restyle), switches mobile/desktop/custom viewports, tests it, chats with you, and clicks Save and Finish. You then turn the exported edited markup into the production component. Use before committing or rebuilding a feature just to check a visual change.
+---
+
+Read and follow the canonical skill at [.agents/skills/ui-canvas/SKILL.md](../../../.agents/skills/ui-canvas/SKILL.md).
