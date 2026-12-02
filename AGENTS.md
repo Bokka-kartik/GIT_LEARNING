@@ -21,6 +21,8 @@ Small learning repo for Git/GitHub workflows and basic front-end development: a 
 
 Skills live in `.agents/skills/<skill-name>/SKILL.md`, which is the canonical source and is discovered by Codex and Gemini CLI. Claude Code discovers skills in `.claude/skills/`; those entries contain only the required name and description plus a pointer to the canonical skill. Keep skill instructions in `.agents/skills/` and do not maintain a duplicate inventory here.
 
+This repo also vendors the Superpowers skill library (version 7.0.2) from <https://github.com/obra/superpowers>. Its license is preserved at `.agents/skills/superpowers-LICENSE.txt`. Additional vendored skill packs and their licenses are documented in `docs/skills/README.md`.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

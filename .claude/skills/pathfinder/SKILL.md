@@ -1,0 +1,6 @@
+---
+name: pathfinder
+description: Map a codebase into feature-grouped flowcharts, identify duplicated concerns across features, and propose a unified architecture. Use when asked to "find the ideal path," unify duplicated systems, or audit architecture before a refactor. Emits a proposed unified flowchart plus per-system /make-plan prompts.
+---
+
+Read and follow the canonical skill at [.agents/skills/pathfinder/SKILL.md](../../../.agents/skills/pathfinder/SKILL.md).

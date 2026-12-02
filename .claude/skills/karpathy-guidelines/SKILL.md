@@ -1,0 +1,6 @@
+---
+name: karpathy-guidelines
+description: Behavioral guidelines to reduce common LLM coding mistakes. Use when writing, reviewing, or refactoring code to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria.
+---
+
+Read and follow the canonical skill at [.agents/skills/karpathy-guidelines/SKILL.md](../../../.agents/skills/karpathy-guidelines/SKILL.md).
