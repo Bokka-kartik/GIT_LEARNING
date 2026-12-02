@@ -1,0 +1,6 @@
+---
+name: bmad-forge-idea
+description: Test a half-formed idea in a questioning conversation, with different personas probing its weak points, until the user can act on it or drop it with confidence. Leaves a short record of what survived, which planning skills can build on. Use when the user says 'forge an idea', 'pressure-test this idea', 'stress-test my thinking', or 'harden this idea'
+---
+
+Read and follow the canonical skill at [.agents/skills/bmad-forge-idea/SKILL.md](../../../.agents/skills/bmad-forge-idea/SKILL.md).
