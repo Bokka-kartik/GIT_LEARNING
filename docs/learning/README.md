@@ -13,6 +13,10 @@ When writing or revising a note, follow the [learning-notes skill](../../.agents
 | [Local development and cloud emulation](local-development-and-cloud-emulation.md) | Docker, WSL, VirtualBox, Kubernetes tooling, and Floci | To explore |
 | Git and GitHub | Existing repository workflows, CI, and hooks | Documented |
 
+## Recent learning
+
+- [AI and Git learning log: November 15–December 6, 2026](ai-and-git-learning-log-2026-11-15-to-2026-12-06.md) — distinct local-AI, agent, and Git-worktree progress; overlapping or already documented material is not repeated.
+
 ## Status labels
 
 - **To explore** — read about it and try a small, safe example.
