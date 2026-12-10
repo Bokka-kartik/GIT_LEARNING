@@ -2,7 +2,7 @@
 
 Folder: `test/`
 
-Run with `npm test` (Vitest, jsdom environment, React Testing Library).
+Run with `pnpm test` (Vitest, jsdom environment, React Testing Library).
 
 | File | Covers |
 | --- | --- |
