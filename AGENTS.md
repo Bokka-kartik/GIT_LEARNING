@@ -11,7 +11,7 @@ Small learning repo for Git/GitHub workflows and basic front-end development: a 
 
 - Husky `commit-msg` hook: the commit message must **start with the committer's git username**, followed by a space and a description, e.g. `yourname added login page`. The username comes from `git config user.username`, falling back to `user.name`.
 - Husky `pre-commit` hook runs `pnpm run lint`. Fix lint errors instead of bypassing hooks.
-- PR descriptions: see `.agents/skills/pr-description/SKILL.md`.
+- PR descriptions: use the repository pull-request template; describe the change and checks.
 
 ## Docs
 
@@ -19,9 +19,7 @@ Small learning repo for Git/GitHub workflows and basic front-end development: a 
 
 ## Skills
 
-Skills live in `.agents/skills/<skill-name>/SKILL.md`, which is the canonical source and is discovered by Codex and Gemini CLI. Claude Code discovers skills in `.claude/skills/`; those entries contain only the required name and description plus a pointer to the canonical skill. Keep skill instructions in `.agents/skills/` and do not maintain a duplicate inventory here.
-
-This repo also vendors the Superpowers skill library (version 7.0.2) from <https://github.com/obra/superpowers>. Its license is preserved at `.agents/skills/superpowers-LICENSE.txt`. Additional vendored skill packs and their licenses are documented in `docs/skills/README.md`.
+Use the operator's installed shared skill library. This checkout retains only the skills that differ or are not yet present in the shared library. See [shared skills](docs/skills/README.md).
 
 ## graphify
 

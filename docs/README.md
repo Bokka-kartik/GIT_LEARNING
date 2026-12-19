@@ -26,8 +26,8 @@ Some Markdown files must live in their original place because a tool reads them 
 
 - `README.md` - the GitHub landing page.
 - `AGENTS.md` - instructions for AI agents.
-- `.agents/skills/*/SKILL.md` - the canonical skills.
-- `.claude/skills/*/SKILL.md` - Claude discovery entries pointing to canonical skills.
+- `.agents/skills/*/SKILL.md` - skills retained during migration.
+- `.claude/skills/*/SKILL.md` - Claude discovery entries for retained skills.
 - `.github/pull_request_template.md` and `.github/ISSUE_TEMPLATE/` - GitHub only loads templates from `.github/`.
 
 ## Adding a doc

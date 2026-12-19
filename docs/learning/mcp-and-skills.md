@@ -8,7 +8,7 @@ The local folder `playwright-mcp-test` suggests browser automation was being exp
 
 ### Skills are a separate layer
 
-A skill is reusable instructions for a task or working style—not a model or necessarily an executable. This repo keeps canonical skills in `.agents/skills/` and Claude Code discovery entries in `.claude/skills/`; see the [skills guide](../skills/README.md).
+A skill is reusable instructions for a task or working style—not a model or necessarily an executable. Shared skills come from the installed library; see the [skills guide](../skills/README.md).
 
 **Ponytail** favors the smallest complete change. **Caveman** makes replies terse without dropping technical facts. They change how an agent approaches or explains work; they do not make a weak model stronger.
 

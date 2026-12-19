@@ -24,7 +24,7 @@ Checks you can run locally:
 - Tests: Vitest in `test/`, Playwright in `playwright-tests/`.
 - GitHub Actions for CI, CodeQL, secret scanning, Snyk dependency scanning, SonarQube source analysis, and Telegram notifications, plus Dependabot, in `.github/`.
 - Husky Git hooks in `.husky/`.
-- Reusable AI-agent instructions in `AGENTS.md` and `.agents/skills/`.
+- Project AI guidance in AGENTS.md and [shared skill setup](docs/skills/README.md).
 
 ## Documentation
 
@@ -41,4 +41,4 @@ Detailed docs are in [docs/](docs/README.md), organised by repo area with a sepa
 
 ## Contributing
 
-Branch from `dev`, name it `<type>/<short-description>` (see `.agents/skills/branch-name/`), and open a PR. Commit messages must start with your git username, see [Git hooks](docs/.husky/README.md).
+Branch from `dev`, name it `<type>/<short-description>`, and open a PR. Commit messages must start with your git username, see [Git hooks](docs/.husky/README.md).
