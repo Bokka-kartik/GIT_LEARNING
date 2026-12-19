@@ -2,7 +2,7 @@
 
 This folder is a quick memory aid for AI tools and local cloud experiments, not an encyclopedia. Let a few real questions guide each note, then explain the useful ideas in connected prose.
 
-When writing or revising a note, follow the [learning-notes skill](../../.agents/skills/learning-notes/SKILL.md).
+Use the installed learning-notes skill if available. Otherwise start from a real question and record the evidence and next experiment.
 
 ## Topics
 
