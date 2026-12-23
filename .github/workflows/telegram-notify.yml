@@ -22,10 +22,12 @@ jobs:
   notify:
     runs-on: ubuntu-latest
     # PRs: only those targeting the default branch.
-    # Pushes: skip the default branch (merged PRs are already announced).
+    # Only live, non-default branches (merged PRs are already announced).
     if: >-
       (github.event_name != 'pull_request' || github.event.pull_request.base.ref == github.event.repository.default_branch)
-      && (github.event_name != 'push' || github.ref_name != github.event.repository.default_branch)
+      && (github.event_name != 'push' ||
+          (startsWith(github.event.ref, 'refs/heads/') && !github.event.deleted &&
+           github.ref_name != github.event.repository.default_branch))
 
     steps:
       - name: Send Telegram notification
@@ -50,6 +52,8 @@ jobs:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
 
+          BRANCH_CREATED: ${{ github.event.created }}
+          HAS_NEW_COMMITS: ${{ contains(github.event.commits.*.distinct, true) }}
           BRANCH: ${{ github.ref_name }}
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
           COMMIT_URL: ${{ github.event.head_commit.url }}
@@ -166,19 +170,33 @@ jobs:
 
             push)
 
-              MESSAGE="🚀 <b>New Commit Pushed</b>
+              TITLE="🚀 <b>New Commit Pushed</b>"
+              if [ "$BRANCH_CREATED" = "true" ]; then
+                TITLE="🌱 <b>Branch Created</b>"
+              fi
+
+              MESSAGE="$TITLE
 
           <b>Repository:</b> $REPOSITORY
 
           <b>Developer:</b> $ACTOR
 
-          <b>Branch:</b> $BRANCH
+          <b>Branch:</b> $BRANCH"
+
+              # A new ref can point to an existing head_commit with no new work.
+              if [ "$BRANCH_CREATED" = "true" ] && [ "$HAS_NEW_COMMITS" != "true" ]; then
+                MESSAGE="$MESSAGE
+
+          <b>Time:</b> $TIME"
+              else
+                MESSAGE="$MESSAGE
 
           <b>Commit:</b> $COMMIT_MESSAGE
 
           <b>Time:</b> $TIME
 
           <a href=\"$COMMIT_URL\">View commit →</a>"
+              fi
 
               ;;
 
@@ -191,7 +209,7 @@ jobs:
 
           esac
 
-          curl --fail --silent --show-error \
+          curl --fail --silent --show-error --output /dev/null \
             --request POST \
             "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
