@@ -15,6 +15,7 @@ Use the installed learning-notes skill if available. Otherwise start from a real
 
 ## Recent learning
 
+- [Personal Agent learning log, December 7–25, 2026](personal-agent-learning-log-2026-12-07-to-2026-12-25.md) — what I learned from a stale worktree, a traced request and a second reviewer.
 - [AI and Git learning log: November 15–December 6, 2026](ai-and-git-learning-log-2026-11-15-to-2026-12-06.md) — distinct local-AI, agent, and Git-worktree progress; overlapping or already documented material is not repeated.
 
 ## Status labels
