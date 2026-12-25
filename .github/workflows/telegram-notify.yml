@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
   pull_request:
-    types: [opened, closed]
+    types: [opened, ready_for_review, closed]
 
   issues:
     types: [opened]
@@ -15,22 +15,45 @@ on:
   # once you identify the workflow to monitor.
 
 permissions:
-  contents: read
   pull-requests: read
 
 jobs:
   notify:
     runs-on: ubuntu-latest
-    # PRs: only those targeting the default branch.
-    # Only live, non-default branches (merged PRs are already announced).
+    timeout-minutes: 2
+    # Only the first attempt. Fork and Dependabot runs lack repository secrets.
     if: >-
-      (github.event_name != 'pull_request' || github.event.pull_request.base.ref == github.event.repository.default_branch)
+      github.run_attempt == '1' && github.actor != 'dependabot[bot]'
+      && (github.event_name != 'issues' || github.event.issue.number > 0)
+      && (github.event_name != 'pull_request' ||
+          (github.event.pull_request.number > 0 && github.event.repository.default_branch &&
+           github.event.pull_request.head.repo.full_name == github.repository &&
+           github.event.pull_request.base.ref == github.event.repository.default_branch &&
+           (github.event.action == 'closed' || toJSON(github.event.pull_request.draft) == 'false')))
       && (github.event_name != 'push' ||
-          (startsWith(github.event.ref, 'refs/heads/') && !github.event.deleted &&
-           github.ref_name != github.event.repository.default_branch))
+          (github.event.repository.default_branch && startsWith(github.event.ref, 'refs/heads/') &&
+           !github.event.deleted && github.ref_name != github.event.repository.default_branch &&
+           (github.event.created || contains(github.event.commits.*.distinct, true))))
 
     steps:
+      - name: Check whether this PR first became reviewable
+        id: review
+        if: github.event.action == 'ready_for_review'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          # A prior conversion to draft means this PR was already reviewable.
+          # History tells us about transitions, not successful Telegram deliveries.
+          first=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/events?per_page=100" |
+            jq -sr '[.[][] | .event | select(. == "ready_for_review" or . == "convert_to_draft")]
+              | if index("ready_for_review") == null then error("Ready event missing from PR history")
+                else . == ["ready_for_review"] end')
+          echo "first=$first" >> "$GITHUB_OUTPUT"
+
       - name: Send Telegram notification
+        if: github.event.action != 'ready_for_review' || steps.review.outputs.first == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -40,12 +63,10 @@ jobs:
           REPOSITORY: ${{ github.repository }}
 
           PR_TITLE: ${{ github.event.pull_request.title }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_MERGED: ${{ github.event.pull_request.merged }}
 
           ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_URL: ${{ github.event.issue.html_url }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
 
           ACTOR: ${{ github.actor }}
@@ -53,10 +74,7 @@ jobs:
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
 
           BRANCH_CREATED: ${{ github.event.created }}
-          HAS_NEW_COMMITS: ${{ contains(github.event.commits.*.distinct, true) }}
           BRANCH: ${{ github.ref_name }}
-          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-          COMMIT_URL: ${{ github.event.head_commit.url }}
 
         run: |
           set -euo pipefail
@@ -71,18 +89,14 @@ jobs:
             printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'
           }
 
-          # Only the first line of a commit message
-          COMMIT_MESSAGE=$(printf '%s' "$COMMIT_MESSAGE" | head -n 1)
           TIME=$(TZ=Asia/Kolkata date +"%-I:%M %p IST")
 
           REPOSITORY=$(esc "$REPOSITORY")
           PR_TITLE=$(esc "$PR_TITLE")
-          PR_URL=$(esc "$PR_URL")
+          PR_URL="$GITHUB_SERVER_URL/$REPOSITORY/pull/$PR_NUMBER"
           ISSUE_TITLE=$(esc "$ISSUE_TITLE")
-          ISSUE_URL=$(esc "$ISSUE_URL")
+          ISSUE_URL="$GITHUB_SERVER_URL/$REPOSITORY/issues/$ISSUE_NUMBER"
           BRANCH=$(esc "$BRANCH")
-          COMMIT_MESSAGE=$(esc "$COMMIT_MESSAGE")
-          COMMIT_URL=$(esc "$COMMIT_URL")
           ACTOR=$(esc "$ACTOR")
           PR_AUTHOR=$(esc "$PR_AUTHOR")
           ISSUE_AUTHOR=$(esc "$ISSUE_AUTHOR")
@@ -98,9 +112,13 @@ jobs:
 
             pull_request)
 
-              if [ "$ACTION" = "opened" ]; then
+              if [ "$ACTION" = "opened" ] || [ "$ACTION" = "ready_for_review" ]; then
+                TITLE="New Pull Request"
+                if [ "$ACTION" = "ready_for_review" ]; then
+                  TITLE="Pull Request Ready for Review"
+                fi
 
-                MESSAGE="🔔 <b>New Pull Request</b>
+                MESSAGE="🔔 <b>$TITLE</b>
 
           <b>Repository:</b> $REPOSITORY
 
@@ -130,7 +148,7 @@ jobs:
 
           <a href=\"$PR_URL\">View pull request →</a>"
 
-              elif [ "$ACTION" = "closed" ]; then
+              elif [ "$ACTION" = "closed" ] && [ "$PR_MERGED" = "false" ]; then
 
                 MESSAGE="🚫 <b>Pull Request Closed</b>
 
@@ -183,12 +201,18 @@ jobs:
 
           <b>Branch:</b> $BRANCH"
 
-              # A new ref can point to an existing head_commit with no new work.
-              if [ "$BRANCH_CREATED" = "true" ] && [ "$HAS_NEW_COMMITS" != "true" ]; then
+              # A ref's tip may be old. Show only the last distinct commit in the push.
+              COMMIT=$(jq -c '[.commits[]? | select(.distinct == true)] | last // empty' "$GITHUB_EVENT_PATH")
+              if [ -z "$COMMIT" ]; then
+                [ "$BRANCH_CREATED" = "true" ] || exit 0
                 MESSAGE="$MESSAGE
 
           <b>Time:</b> $TIME"
               else
+                COMMIT_ID=$(jq -er '.id | select(test("^[0-9a-f]{40}$"))' <<< "$COMMIT")
+                COMMIT_URL="$GITHUB_SERVER_URL/$REPOSITORY/commit/$COMMIT_ID"
+                COMMIT_MESSAGE=$(jq -r '.message | split("\n")[0][:1024] // ""' <<< "$COMMIT")
+                COMMIT_MESSAGE=$(esc "$COMMIT_MESSAGE")
                 MESSAGE="$MESSAGE
 
           <b>Commit:</b> $COMMIT_MESSAGE
@@ -209,10 +233,30 @@ jobs:
 
           esac
 
-          curl --fail --silent --show-error --output /dev/null \
-            --request POST \
-            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "parse_mode=HTML" \
-            --data-urlencode "disable_web_page_preview=true" \
-            --data-urlencode "text=${MESSAGE}"
+          # Expand credentials inside curl. Send only error counters to stderr.
+          send() {
+            curl -q --fail --silent --max-time 20 \
+              --write-out '%{onerror}%{stderr}%{response_code}:%{size_request}:%{size_upload}' \
+              --variable %TELEGRAM_BOT_TOKEN --variable %TELEGRAM_CHAT_ID \
+              --expand-url 'https://api.telegram.org/bot{{TELEGRAM_BOT_TOKEN}}/sendMessage' \
+              --expand-data-urlencode 'chat_id={{TELEGRAM_CHAT_ID}}' \
+              --data-urlencode "parse_mode=HTML" \
+              --data-urlencode "disable_web_page_preview=true" \
+              --data-urlencode "text=$MESSAGE"
+          }
+
+          # Stream the body to jq via fd 3. Retry once only on DNS/connect
+          # failure with no HTTP response, request bytes or uploaded data.
+          {
+            counters=$(send 2>&1 >&3) || {
+              status=$?
+              [[ $status =~ ^[567]$ && $counters == '000:0:0' ]] || exit 1
+              echo 'Telegram connection failed before sending. Retrying once.' >&2
+              sleep 2 || exit 1
+              send 2>/dev/null
+            }
+          } 3>&1 |
+            jq -es 'length == 1 and .[0].ok == true' >/dev/null 2>&1 || {
+              echo "Telegram delivery failed."
+              exit 1
+            }
