@@ -1,6 +1,6 @@
 # Learning tracker
 
-This folder is a quick memory aid for AI tools and local cloud experiments, not an encyclopedia. Let a few real questions guide each note, then explain the useful ideas in connected prose.
+I start with a question, record what changed my mind and decide what to try next. The earlier logs give the background.
 
 Use the installed learning-notes skill if available. Otherwise start from a real question and record the evidence and next experiment.
 
@@ -8,12 +8,18 @@ Use the installed learning-notes skill if available. Otherwise start from a real
 
 | Topic | What to revisit | Status |
 | --- | --- | --- |
-| [AI agents and model access](ai-agents-and-model-access.md) | OpenClaw, Hermes, gateways, FreeLLMAPI, and TokenEconomizer | Tried |
-| [MCP and agent skills](mcp-and-skills.md) | MCP, browser-tool experiments, Ponytail, and Caveman | In progress |
+| [AI agents and model access](ai-agents-and-model-access.md) | Gateways, model choices and a local tool call that timed out | Tried |
+| [Agent delegation](agent-delegation.md) | When another worker helps and what isolation would prove | In progress |
+| [MCP and agent skills](mcp-and-skills.md) | Tool failures, browser access and when to reuse a skill | In progress |
+| [Public web retrieval](public-web-retrieval.md) | Signed-out access, complete passages and accurate citations | In progress |
+| [Remote access reliability](remote-access-reliability.md) | Missing heartbeats and limits on recovery | In progress |
 | [Local development and cloud emulation](local-development-and-cloud-emulation.md) | Docker, WSL, VirtualBox, Kubernetes tooling, and Floci | To explore |
+| [Git worktrees and backups](git-worktrees-and-backups.md) | Shared history, unique work and restore checks | In progress |
+| [GitHub issue metadata](github-issue-metadata.md) | What belongs on an issue and what a PR label can tell me | In progress |
+| [Telegram notification reliability](telegram-notification-reliability.md) | Which events deserve an alert and when a retry is safe | In progress |
 | Git and GitHub | Existing repository workflows, CI, and hooks | Documented |
 
-## Recent learning
+## Earlier learning logs
 
 - [Personal Agent learning log, December 7–25, 2026](personal-agent-learning-log-2026-12-07-to-2026-12-25.md) — what I learned from a stale worktree, a traced request and a second reviewer.
 - [AI and Git learning log: November 15–December 6, 2026](ai-and-git-learning-log-2026-11-15-to-2026-12-06.md) — distinct local-AI, agent, and Git-worktree progress; overlapping or already documented material is not repeated.

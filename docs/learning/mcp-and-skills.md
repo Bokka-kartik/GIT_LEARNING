@@ -53,3 +53,27 @@ A connected computer, a controllable browser, a signed-in website, and a complet
 **Learning example (sanitised):** A remote computer was reachable, but the browser-control session could not initialise. Public page metadata was available, but it did not establish the full spoken content. A separate public speech-transcription capability returned the complete transcript with timestamps. The underlying content question could therefore be answered, while the browser-playback route remained unverified. The lesson is to distinguish access layers and recover with evidence, not to declare every route unavailable after one control failure.
 
 Keep an audit note like this free of machine names, personal paths, account identifiers, cookies, private URLs, credentials, or unrelated browsing history. Documentation is a reusable reference, not a guarantee that every host exposes the same controls; check availability and authority each time.
+
+## What did the tool failure tell me?
+
+Before I call something missing, I need evidence that the tool reached the right service, had permission and completed the search. The [model timeout](ai-agents-and-model-access.md#why-did-the-tool-never-run) showed why I first ask which step ran.
+
+| Result | What I check or do next |
+| --- | --- |
+| Not found | Confirm the identifier and search scope. A hidden item can also look missing. |
+| Service unavailable | Retry a safe read within a fixed limit or use an authorized source that supplies the same evidence. |
+| Permission denied | Stop. Never switch routes to bypass a denial. |
+| Rate limited | Honor the requested wait. Stop if it exceeds the retry budget. |
+| Timeout | Check whether the operation took effect before [repeating a write](telegram-notification-reliability.md#would-a-retry-help). |
+
+I kept [Agent Introspection Debugging](https://github.com/Bokka-kartik/Personal_Agent/blob/main/.agents/skills/agent-introspection-debugging/SKILL.md) for diagnosis. A fallback might save time but lose evidence about how the request failed. A generic fallback extension is still an idea. Next I’d simulate each failure on one read and check that the agent distinguishes an incomplete search from a confirmed miss.
+
+## When does a new skill earn its own name?
+
+I ask which request would select it over an existing skill and what different result I’d get. I tested the assumption that word overlap would tell me. A dress-code example matched a code reviewer, while a paraphrased duplicate slipped past the screen.
+
+I compare triggers, callers, methods and deliverables. I **retain** a distinct skill, **compose** complementary methods, **extend** the existing entry for the same job or **defer** a duplicate. Review Judge combines Ponytail’s behavior checks with Caveman’s concise findings. That saves me from choosing between competing reviewers, but I still have to check what each contributes. I keep the original files, licenses and provenance intact.
+
+[Personal Agent PR #2](https://github.com/Bokka-kartik/Personal_Agent/pull/2) merged the Skill Overlap Auditor after three fixes. The screen now reports trigger conflicts before trimming the list, leaves the decision open and runs through both validator entry points. The library grew from 118 to 119 canonical skills. All 49 tests and [hosted candidate screening](https://github.com/Bokka-kartik/Personal_Agent/actions/runs/51980610007) passed. Lexical screening only suggests candidates. I still have to judge whether their purposes overlap.
+
+A fresh session found the auditor by following repository instructions without being told its name. Next I want to check whether the host discovers it at startup without those instructions.
