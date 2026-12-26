@@ -26,6 +26,14 @@ The routing check also demonstrates that a locally running server is not assumed
 
 A quantized 1.7B model using Q4_K_M worked as a local phone experiment. A 7B model loaded, but was difficult and slow to use. Successful loading is not the same as practical inference: RAM use, inference speed, thermal load, and comfort still matter.
 
+### Why did the tool never run?
+
+I expected a model that advertised tool support to return a usable call. The first local run stopped because Ollama couldn’t find the configured model, `llama3.2:1b`. With Qwen 3 4B (`qwen3:4b`) available, Ollama accepted the request but didn’t finish the native call within 60 seconds. The [relay](public-web-retrieval.md) never tried to fetch the page. I learned nothing about the site or the retrieval safeguards from that timeout.
+
+I kept the diagnosis local and limited it to two probes. On CPU, a simple “OK” took about 22 seconds, including seven seconds to load the model and time spent thinking. I repeated the tool request with the model already loaded and `think: false`. It still timed out. Available memory ran low. Cold loading alone couldn’t explain the warm failure, and I couldn’t confirm that thinking stopped.
+
+Extending the deadline could hide a slow response. I’d first repeat the same local call with more free memory, a generation limit and a simulated reader. I need a complete, valid call before I can say this model works for the task.
+
 ## What should come next?
 
 Learn the agent loop before adopting more agent frameworks:
