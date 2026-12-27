@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 422" width="1000" height="422"
+     role="img" aria-labelledby="title desc">
+  <title id="title">How the Git Learning exercises and checks fit together</title>
+  <desc id="desc">React calls five arithmetic functions and reads local objects for the GraphQL preview. Pull request CI runs Vitest on functions and components and Playwright on the page in Chromium. The GraphQL example uses no server.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path fill="#384969" d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; font-size: 19px; fill: #384969; text-anchor: middle }
+      .name { font-size: 23px; font-weight: 650; fill: #111827 }
+      .edge { stroke: #384969; stroke-width: 2.2; fill: none; marker-end: url(#arrow) }
+      .node { fill: white; stroke: #526785; stroke-width: 1.6 }
+      .icon { stroke: #1f3861; stroke-width: 2.3; fill: none; stroke-linecap: round; stroke-linejoin: round }
+      .optional { stroke-dasharray: 6 5 }
+      .light { fill: white }
+    </style>
+  </defs>
+  <rect width="1000" height="422" fill="#eff4fc" rx="12"/>
+
+  <g id="app">
+    <rect x="360" y="28" width="280" height="106" rx="8" fill="#1f3861"/>
+    <text class="name light" x="500" y="74">React app</text>
+    <text class="light" x="500" y="105">Inputs and page state</text>
+  </g>
+  <g id="helpers">
+    <rect class="node" x="24" y="28" width="236" height="106" rx="8"/>
+    <path class="icon" d="M46 60h12m-6-6v12m12-6h12 M48 74l9 9m0-9-9 9m16-7h12m-12 6h12"/>
+    <text class="name" x="163" y="75">Math helpers</text>
+    <text x="142" y="105">Five local functions</text>
+    <path class="edge" d="M360 81H263"/>
+    <text x="310" y="69">calls</text>
+  </g>
+  <g id="preview">
+    <rect class="node" x="740" y="28" width="236" height="106" rx="8"/>
+    <text class="name" x="858" y="74">GraphQL preview</text>
+    <text x="858" y="105">Local demo objects</text>
+    <path class="edge" d="M640 81H737"/>
+    <text x="690" y="69">reads</text>
+  </g>
+  <g id="pull-request">
+    <rect x="360" y="288" width="280" height="106" rx="8" fill="#e0eeff" stroke="#1f3861" stroke-width="2"/>
+    <text class="name" x="500" y="334">Pull request CI</text>
+    <text x="500" y="365">Two GitHub Actions jobs</text>
+  </g>
+  <g id="validation">
+    <path class="edge" d="M360 341H263"/>
+    <text x="310" y="329">runs</text>
+    <rect class="node" x="24" y="288" width="236" height="106" rx="8"/>
+    <path class="icon" d="M62 318v21h23v-10 M68 325l6 6 14-17"/>
+    <text class="name" x="160" y="334">Validation</text>
+    <text x="142" y="365">Vitest, lint and build</text>
+    <path class="edge" d="M142 288V137"/>
+    <text x="221" y="217">tests results</text>
+    <path class="edge" d="M215 288v-23q0-12 12-12h191q12 0 12-12V137"/>
+    <text x="345" y="241">renders App</text>
+  </g>
+  <g id="browser-tests">
+    <path class="edge" d="M640 341H737"/>
+    <text x="690" y="329">runs</text>
+    <rect class="node" x="740" y="288" width="236" height="106" rx="8"/>
+    <path class="icon" d="M772 313h26v22h-26z M772 320h26 M778 326l4 4 9-7"/>
+    <text class="name" x="881" y="334">Playwright</text>
+    <text x="858" y="365">Chromium browser</text>
+    <path class="edge" d="M858 288V137"/>
+    <text x="930" y="217">checks text</text>
+    <path class="edge" d="M785 288v-23q0-12-12-12H582q-12 0-12-12V137"/>
+    <text x="669" y="241">fills the inputs</text>
+  </g>
+</svg>

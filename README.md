@@ -26,6 +26,16 @@ Checks you can run locally:
 - Husky Git hooks in `.husky/`.
 - Project AI guidance in AGENTS.md and [shared skill setup](docs/skills/README.md).
 
+## How the examples work
+
+Follow two numbers through React, see why the GraphQL preview works locally, and trace the checks that run on a pull request.
+
+![React uses five math helpers and local GraphQL demo objects. Pull request checks exercise the modules and the rendered page.](docs/architecture/overview.svg)
+
+[Try the simulation](docs/architecture/walkthrough.html) · [Architecture notes and source links](docs/architecture/README.md)
+
+Download the raw HTML and open it locally in a browser. It works offline without installing the app.
+
 ## Documentation
 
 Detailed docs are in [docs/](docs/README.md), organised by repo area with a separate section for cross-cutting learning notes:
