@@ -2,7 +2,9 @@
 
 [Open the simulation](walkthrough.html) · [View the diagram](overview.svg)
 
-Download the raw HTML and open it locally. Pick an exercise, then select a numbered step or use **Next**. **Play** and **Pause** control playback. **Reset** returns to the start of that exercise. Use Tab to move between controls, arrow keys to change exercises and Enter or Space to select a step. The simulation never runs the app, Git or the tests.
+Select a component to inspect its role and source. **Play** follows each transfer and **Pause** holds its position. With reduced motion enabled, follow the highlighted arrow and the sender and recipient named beneath it.
+
+Download the raw HTML and open it locally. Pick an exercise, then select a numbered step or use **Step**. **Play** and **Pause** control playback. **Reset** returns to the start of that exercise. Use Tab to move between controls, arrow keys to change exercises and Enter or Space to select a step. The simulation never runs the app, Git or the tests.
 
 Source snapshot for `dev` at [`658b83163d349017833666af6fc1bfaeb2f925ae`](https://github.com/Bokka-kartik/GIT_LEARNING/tree/658b83163d349017833666af6fc1bfaeb2f925ae). Relative links follow this checkout.
 
