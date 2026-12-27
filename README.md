@@ -2,6 +2,9 @@
 
 A small learning repo for Git, GitHub and basic front-end workflows: a Vite + React app with tests, CI, Git hooks and reusable AI-agent instructions. Kept simple and beginner-friendly.
 
+**[Open interactive walkthrough](docs/architecture/walkthrough.html)** · Try the browser exercises or follow a change through pull-request checks.
+On GitHub, select **Download raw file** (the down arrow), open the saved HTML in your browser and press **Play**. From a checkout, open `docs/architecture/walkthrough.html` directly. It runs offline.
+
 ## Quick start
 
 ```
@@ -30,11 +33,13 @@ Checks you can run locally:
 
 Follow two numbers through React, see why the GraphQL preview works locally, and trace the checks that run on a pull request.
 
-![React uses five math helpers and local GraphQL demo objects. Pull request checks exercise the modules and the rendered page.](docs/architecture/overview.svg)
+[Architecture notes and sources](docs/architecture/README.md)
 
-[Try the simulation](docs/architecture/walkthrough.html) · [Architecture notes and source links](docs/architecture/README.md)
+<details>
+<summary>Static architecture diagram</summary>
 
-Download the raw HTML and open it locally in a browser. It works offline without installing the app.
+<img src="docs/architecture/overview.svg" width="580" alt="React uses five math helpers and local GraphQL demo objects. Pull request checks exercise the modules and the rendered page.">
+</details>
 
 ## Documentation
 
