@@ -14,9 +14,11 @@ Use the installed learning-notes skill if available. Otherwise start from a real
 | [Public web retrieval](public-web-retrieval.md) | Signed-out access, complete passages and accurate citations | In progress |
 | [Remote access reliability](remote-access-reliability.md) | Missing heartbeats and limits on recovery | In progress |
 | [Local development and cloud emulation](local-development-and-cloud-emulation.md) | Docker, WSL, VirtualBox, Kubernetes tooling, and Floci | To explore |
-| [Git worktrees and backups](git-worktrees-and-backups.md) | Shared history, unique work and restore checks | In progress |
+| [Git worktrees and backups](git-worktrees-and-backups.md) | Shared history, safe default-branch updates, unique work and restore checks | In progress |
 | [GitHub issue metadata](github-issue-metadata.md) | What belongs on an issue and what a PR label can tell me | In progress |
 | [Telegram notification reliability](telegram-notification-reliability.md) | Which events deserve an alert and when a retry is safe | In progress |
+| [Local model files and inference](local-model-inference.md) | Direct model downloads, compatible runtimes, TinyASR and offline inference | In progress |
+| [Evidence-based pull request reviews](github-review-workflow.md) | Post-draft review, exact approval, receipt reconciliation, verified fixes and privacy | In progress |
 | Git and GitHub | Existing repository workflows, CI, and hooks | Documented |
 
 ## Earlier learning logs
